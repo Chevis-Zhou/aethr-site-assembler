@@ -1,5 +1,5 @@
 {
-  "base": "https://portal.aethrdesign.com/edit-layer/0.2.0/",
+  "base": "https://portal.aethrdesign.com/edit-layer/0.2.1/",
   "files": {
     "cms/contract.mjs": "d7d6ef3f6e512d031b17078fc57daaf6417a73e77bc2fa8add33b3d74174177e",
     "cms/contract.d.mts": "5c8a4ecc2d6de4da44df60ec86a54f58e0ee2f50b34f96b52c9f0ac88782d743",

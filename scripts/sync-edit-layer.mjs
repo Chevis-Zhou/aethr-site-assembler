@@ -36,6 +36,7 @@ for (const [name, bytes] of files) {
 console.log(`sync-edit-layer: ${files.size} integrity-checked shared modules`);
 
 // CMS uses a new immutable transport; the existing eight-file lock stays untouched.
+const CMS_TRANSPORT_VERSION = '0.2.1';
 const cmsNames = ['cms/contract.mjs', 'cms/contract.d.mts', 'cms/view-model.mjs', 'cms/view-model.d.mts', 'native-runtime.mjs', 'native-runtime.d.mts'];
 const cmsLockPath = join(root, 'scripts/edit-layer-cms-lock.json');
 let cmsLock = existsSync(cmsLockPath) ? JSON.parse(readFileSync(cmsLockPath, 'utf8')) : null;
@@ -55,7 +56,9 @@ for (const name of cmsNames) {
   cmsFiles.set(name, bytes);
 }
 if (refreshCms) {
-  cmsLock = { base: 'https://portal.aethrdesign.com/edit-layer/0.2.0/', files: Object.fromEntries([...cmsFiles].map(([name, bytes]) => [name, hash(bytes)])) };
+  // A new CMS lock is a new transport version: the Portal serves each released version frozen
+  // (aethr-portal scripts/sync-template.mjs) and never changes bytes under an old base.
+  cmsLock = { base: `https://portal.aethrdesign.com/edit-layer/${CMS_TRANSPORT_VERSION}/`, files: Object.fromEntries([...cmsFiles].map(([name, bytes]) => [name, hash(bytes)])) };
   writeFileSync(cmsLockPath, JSON.stringify(cmsLock, null, 2) + '\n');
 }
 for (const [name, bytes] of cmsFiles) {
