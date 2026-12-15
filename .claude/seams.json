@@ -26,7 +26,7 @@
       "conformanceScriptsNote": "exempt from the lint rule — the module's own test seam, not callers",
       "mirroredTo": [
         {
-          "repo": "aethr-portal",
+          "repo": "studio-os",
           "path": "src/template/lib/edit",
           "via": "scripts/sync-template.mjs",
           "gitignored": true,
