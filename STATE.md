@@ -1,20 +1,25 @@
 ---
-updated: 2026-10-12
+updated: 2026-12-24
 status: active
 ---
 # AethrDesign Next.js base template + assembly system — state
 
 ## Where we left off
 
-**2026-10-12 — Shared native-bundle adapters committed and pushed (`b69569a`); Phase5 development acceptance DONE.** Five generic annotation modules now consume the existing integrity-locked shared package; dev/watch also sync before imports. This clears native inventory/edit/restore/upload/publish regressions in downstream clean-source CI. No client configuration, private analysis, new dependency or transport-lock change. Base102 tests/typecheck/scoped lint PASS; downstream native/legacy52 and full clean consumer779 pass/5 expected skips, lint/typecheck/agent/audit PASS. Historical single-page HTML behavior and assembled editing stay covered.
+**2026-12-24 — State refreshed from the git log; no code changed.** `main` is level with `origin/main` at `4f2a18c` (2026-12-15) and the checkout is clean, so the older warnings about a mixed primary checkout no longer apply. Committed and pushed since the 2026-10-12 entry:
 
-**Release boundary:** production is NOT deployed by this phase. Exact external runtime/target/media/handover acceptance remains release work; Phase4 workload/CPU/memory/artifact gates stay deferred before client CMS activation. The primary checkout remains at its older local baseline with existing mixed work intact; scoped source was published from the existing isolated worktree. Do not reset or stage the primary tree wholesale.
+- **Static export headers (2026-10-27 to 2026-11-14):** strict CSP groups for large embedded template catalogues (`bdd3bee`), explicit font origins (`b76845a`), scoped WebAssembly and blob workers in template previews (`98cc71b`), capabilities isolated per renderer (`9cbcb45`), and immutable caching for `/_next/static/` and `/_inline/` files (`6d5fb8b`).
+- **Dependency security (2026-11-13 to 2026-12-09):** Next.js is at 16.4.5 (`76d107d`), zod at 4.6.6 (`e2a4ad1`) and cross-spawn at 7.1.1 (`042103d`), and minimatch is pinned to 11.0.11 (`86ae1a5`). The shadcn CLI is no longer a dependency; its stylesheet is vendored in `src/app/vendor/` (`9b5ff2f`).
+- **CMS contract (2026-12-09):** the transport lock points at edit-layer 0.2.1, which adds `imagePath`; 0.2.0 stays frozen (`a61bc58`, `6d64f4c`).
+- **Repo contract and paths:** a `typecheck` script, the contract sections in `CLAUDE.md` and a thin `AGENTS.md` (`ac2ec4f`, 2026-11-23); default paths follow the unified workspace (`1440f4f`, 2026-11-26) and the renamed `studio-os` folder (`4f2a18c`).
+
+**Not checked in this refresh:** tests, typecheck and lint were not run; the last recorded run is 108 passing tests in the `9b5ff2f` commit message (2026-11-14). The release boundary in the 2026-10-12 entry (external release acceptance, and the Phase 4 gates before client CMS activation) was not re-checked either. The 2026-10-12 entry is in `docs/state-history.md`.
 
 _Keep only the newest entry here. When adding one, move the previous entry to the top of [`docs/state-history.md`](docs/state-history.md) — history there, current state here._
 
 ## Open threads
 
-- **Shared image optimizer extended for portfolio-2026, 2026-10-07; committed, not pushed.** `src/lib/qa/image-pipeline/optimize-images.ts` is now the one copy portfolio-2026 also runs: bounded budgets, `sharpGuard`, explicit files, exclude. The Linux `jpegtran` pass now uses `-copy icc`. It was `-copy none`, which dropped the JPEG ICC profile. Next: push when Chevis approves.
+- **Unmerged work from the old primary checkout, saved 2026-11-14.** The local branch `wip/main-checkout-20261114` (`31d040e`, 45 files) has no remote of its own name, but `origin/wip/main-checkout-20261026` (`2a1d219`) holds the same files except for three renamed-folder lines in `CONTEXT.md` and `STATE.md`. Most of it has reached `main`. The code that has not is the QA suite moved onto a shared `tasteled-qa` package (`src/lib/qa/`) and a one-class change in `cta-band.tsx`. Its `package.json` and lockfile are older than `main`'s, so do not merge the branch as a whole. Next: Chevis decides whether to bring that part into `main` or retire both branches. This repo is public, so check anything new against the publication rule in `CLAUDE.md` before pushing it.
 
 - **Turnstile is now enabled in pairs, and the pairing is the whole rule.**
   `NEXT_PUBLIC_TURNSTILE_SITE_KEY` is a BUILD input inlined into the static export;
@@ -142,7 +147,7 @@ _Keep only the newest entry here. When adding one, move the previous entry to th
 - **A verification build is throwaway.** `assemble.ts` overwrites `src/app/page.tsx` and
   `src/lib/client-config.ts`, both tracked — assemble, build, then `git checkout --` them.
 - The dev server is registered in the Vault-root `.claude/launch.json` as
-  `aethr-base-template` on port 3005. Do not add a project-local one.
+  `aethr-site-assembler` on port 3005. Do not add a project-local one.
 - **DEPLOY must never rebuild, and the manifest is what enforces it.** The precedent this
   replaces failed exactly here: Maxematics' `deploy-live.sh` rewrote `noindex` → `index`,
   deleted pages and added files *after* the last thing anyone looked at, so staging and
